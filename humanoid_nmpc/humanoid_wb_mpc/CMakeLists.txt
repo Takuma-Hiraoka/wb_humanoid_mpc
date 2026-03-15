@@ -21,6 +21,7 @@ find_package(humanoid_common_mpc REQUIRED)
 find_package(robot_model REQUIRED)
 
 find_package(GTest REQUIRED)
+find_package(absl REQUIRED)
 
 find_package(Boost REQUIRED COMPONENTS
   system
@@ -50,6 +51,7 @@ include_directories(
   ${Boost_INCLUDE_DIRS}
   ${pinocchio_INCLUDE_DIRS}
   ${GTEST_INCLUDE_DIRS}
+  ${CMAKE_INSTALL_PREFIX}/../abseil-cpp_vendor/include
 )
 
 set(dependencies

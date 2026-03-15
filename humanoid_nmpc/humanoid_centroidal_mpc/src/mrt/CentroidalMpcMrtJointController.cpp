@@ -28,7 +28,6 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ******************************************************************************/
 
 #include "humanoid_centroidal_mpc/mrt/CentroidalMpcMrtJointController.h"
-
 #include <ocs2_robotic_tools/common/RotationDerivativesTransforms.h>
 #include <ocs2_robotic_tools/common/RotationTransforms.h>
 #include "ocs2_centroidal_model/ModelHelperFunctions.h"
@@ -89,7 +88,7 @@ void CentroidalMpcMrtJointController::startMpcThread(const ::robot::model::Robot
   updateMpcObservation(currentMpcObservation_, initRobotState);
   // Set observation to MPC
   mcpMrtInterface_.setCurrentObservation(currentMpcObservation_);
-  solver_worker_ = std::jthread(&CentroidalMpcMrtJointController::solverWorker, this);
+  solver_worker_ = std::thread(&CentroidalMpcMrtJointController::solverWorker, this);
 }
 
 /******************************************************************************************************/

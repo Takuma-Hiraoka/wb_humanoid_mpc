@@ -14,7 +14,7 @@ ros_source_file := /bin/ros_setup.sh
 
 ifeq ("$(wildcard /opt/ros/jazzy/setup.bash)","")
     ifeq ("$(wildcard $(ros_source_file))","")
-        ros_source_file := /opt/ros/humble/setup.bash
+        ros_source_file := /opt/ros/foxy/setup.bash
     endif
 else
     ifeq ("$(wildcard $(ros_source_file))","")
@@ -58,9 +58,9 @@ PACKAGES ?= $(NMPC_PACKAGES) $(ROBOT_MODEL_PACKAGES) $(RUNTIME_PACKAGES)
 ############################################################
 BUILD_TYPE ?= Release
 BUILD_TESTING ?= ON
-BUILD_WITH_NINJA ?= ON
+BUILD_WITH_NINJA ?= OFF
 PARALLEL_JOBS ?= 6
-CPP_VERSION ?= -std=c++20
+CPP_VERSION ?= -std=c++17
 
 ############################################################
 # Set flags based on configuration 

@@ -30,7 +30,7 @@ find_package(ocs2_centroidal_model REQUIRED)
 find_package(ocs2_pinocchio_interface REQUIRED)
 find_package(humanoid_common_mpc_ros2 REQUIRED)
 find_package(mujoco_sim_interface REQUIRED)
-
+find_package(mujoco_vendor REQUIRED)
 
 
 find_package(Boost REQUIRED COMPONENTS
@@ -54,7 +54,7 @@ find_package(absl REQUIRED)
 ## Build ##
 ###########
 
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 17)
 
 set(FLAGS ${OCS2_CXX_FLAGS} -Wno-invalid-partial-specialization)
 
@@ -63,6 +63,7 @@ include_directories(
   ${EIGEN3_INCLUDE_DIRS}
   ${pinocchio_INCLUDE_DIRS}
   ${Boost_INCLUDE_DIRS}
+  ${CMAKE_INSTALL_PREFIX}/../mujoco_vendor/opt/mujoco_vendor/include
 )
 
 
@@ -143,6 +144,7 @@ target_link_libraries(humanoid_centroidal_mpc_sim
         absl::flat_hash_map
         glfw
         GLEW
+        mujoco::mujoco
 )
 target_compile_options(humanoid_centroidal_mpc_sim PUBLIC ${FLAGS})
 

@@ -100,7 +100,7 @@ class WBMpcMrtJointController final : public ::robot::model::ControlBase {
   bool realtime_;  // True if MPC is to be run as fast as possible
 
   std::atomic_bool terminateThread_{false};
-  std::jthread solver_worker_;
+  std::thread solver_worker_;
 
   std::shared_ptr<DummyObserver> visualizerPtr_;
 };

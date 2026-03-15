@@ -20,10 +20,10 @@ namespace robot::model {
 // std::optional.
 
 // Define a concept for the extractor
-template <typename E, typename T, typename ScalarType>
-concept IDMapExtractor = requires(E e, const T& val) {
-  { e(val) } -> std::same_as<ScalarType>;
-};
+// template <typename E, typename T, typename ScalarType>
+// concept IDMapExtractor = requires(E e, const T& val) {
+//   { e(val) } -> std::same_as<ScalarType>;
+// };
 
 template <typename T>
 class IDMapBase {
@@ -36,14 +36,19 @@ class IDMapBase {
 
   const std::optional<T>& operator[](size_t element_id) const { return at(element_id); }
 
-  template <typename It, typename ScalarType>
+  template <typename It, typename ScalarType, typename Extractor>
   Eigen::Matrix<ScalarType, Eigen::Dynamic, 1> toEigenVector(It begin,
                                                              It end,
-                                                             IDMapExtractor<T, ScalarType> auto extractor,
+                                                             Extractor extractor,
                                                              ScalarType defaultValue) const {
+    static_assert(
+        std::is_invocable_r_v<ScalarType, Extractor, const T&>,
+        "Extractor must return ScalarType");
     Eigen::Matrix<ScalarType, Eigen::Dynamic, 1> vector(std::distance(begin, end));
     int index = 0;
-    for (const auto& id : std::ranges::subrange(begin, end)) {
+    for (auto it = begin; it != end; ++it) {
+      const auto& id = *it;
+
       const std::optional<T>& val = this->at(id);
       if (val.has_value()) {
         vector(index) = extractor(*val);

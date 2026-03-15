@@ -8,7 +8,6 @@ libboost-filesystem-dev
 libboost-log-dev
 libglfw3-dev
 liburdfdom-dev
-libabsl-dev
 libxinerama-dev
 libxcursor-dev
 libxi-dev

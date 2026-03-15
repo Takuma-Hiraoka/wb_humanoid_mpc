@@ -46,12 +46,12 @@ include_directories(
   ${catkin_INCLUDE_DIRS}
   ${EIGEN3_INCLUDE_DIRS}
   ${GTEST_INCLUDE_DIRS}
+  ${absl_INCLUDE_DIRS}
 )
 
 set(dependencies
   ament_cmake
   ament_index_cpp
-  mujoco_vendor
   robot_core
   robot_model
   absl
@@ -72,6 +72,7 @@ target_link_libraries(${PROJECT_NAME}
   ${Boost_LIBRARIES}
   ${urdf_LIBRARIES}
   absl::flat_hash_map
+  mujoco::mujoco
   glfw
   GLEW
 )

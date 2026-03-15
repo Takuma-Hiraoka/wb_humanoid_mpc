@@ -79,7 +79,7 @@ void WBMpcMrtJointController::startMpcThread(const ::robot::model::RobotState& i
   updateMpcObservation(currentMpcObservation_, initRobotState);
   // Set observation to MPC
   mcpMrtInterface_.setCurrentObservation(currentMpcObservation_);
-  solver_worker_ = std::jthread(&WBMpcMrtJointController::solverWorker, this);
+  solver_worker_ = std::thread(&WBMpcMrtJointController::solverWorker, this);
 }
 
 /******************************************************************************************************/
